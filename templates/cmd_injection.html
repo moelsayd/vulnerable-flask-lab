@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Command Injection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Command Injection Lab</h1>
+    <div class="warning">أدخل عنوان IP لتنفيذ أمر ping. مثال: 127.0.0.1; ls</div>
+    <form action="/exec_ping" method="get">
+        <label>IP Address:</label>
+        <input type="text" name="ip">
+        <input type="submit" value="Ping">
+    </form>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

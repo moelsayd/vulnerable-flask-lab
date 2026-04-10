@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>لوحة التحكم - Vulnerable Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>مرحباً، {{ user[1] if user else logged_user }}</h1>
+    <div class="warning">
+        هذه الصفحة تحتوي على IDOR: يمكنك تغيير user_id في الرابط.
+    </div>
+    <p>المعلومات الشخصية:</p>
+    <ul>
+        <li>الاسم: {{ user[1] if user else 'غير معروف' }}</li>
+        <li>البريد: {{ user[3] if user else 'غير معروف' }}</li>
+    </ul>
+    <p>رابط IDOR: <a href="/dashboard?user_id=1">/dashboard?user_id=1</a> (admin)</p>
+    <p><a href="/change_email">تغيير البريد الإلكتروني (CSRF)</a></p>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

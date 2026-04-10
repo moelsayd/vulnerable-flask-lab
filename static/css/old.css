@@ -1,0 +1,794 @@
+/* ============================================
+   Vulnerable Flask Lab - Advanced Professional CSS
+   Theme: CyberSecurity Dark Mode with Neon Accents
+   Features: Glassmorphism, Animations, Responsive Design
+   ============================================ */
+
+/* CSS Variables - نظام الألوان المتقدم */
+:root {
+    /* الألوان الأساسية - نظام أمني */
+    --color-bg-primary: #0a0e1a;
+    --color-bg-secondary: #121829;
+    --color-bg-card: rgba(18, 24, 41, 0.85);
+
+    /* ألوان النيون - دلالات أمنية */
+    --color-danger: #ff2a6d;      /* ثغرات خطيرة */
+    --color-warning: #ffcc00;      /* تحذيرات */
+    --color-success: #00ff9f;      /* نجاح الاختراق */
+    --color-info: #00d9ff;         /* معلومات */
+    --color-accent: #bc13fe;       /* تفاعلات */
+
+    /* التدرجات */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-danger: linear-gradient(135deg, #ff2a6d 0%, #ff6b6b 100%);
+    --gradient-dark: linear-gradient(180deg, #121829 0%, #0a0e1a 100%);
+    --gradient-glow: radial-gradient(circle, rgba(0,217,255,0.15) 0%, transparent 70%);
+
+    /* الظلال المتقدمة */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow-danger: 0 0 20px rgba(255, 42, 109, 0.4);
+    --shadow-glow-info: 0 0 20px rgba(0, 217, 255, 0.3);
+
+    /* الحدود الزجاجية */
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+
+    /* المسافات */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* الحواف */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 50px;
+
+    /* الخطوط */
+    --font-main: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    --font-mono: 'Fira Code', 'Consolas', 'Monaco', monospace;
+
+    /* الانتقالات */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--gradient-dark);
+    background-attachment: fixed;
+    color: #e0e6ed;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* تأثير الخلفية المتحركة */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 42, 109, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 217, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: bgPulse 8s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+/* ============================================
+   Container & Layout System
+   ============================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    position: relative;
+}
+
+/* Grid System متقدم */
+.grid {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* ============================================
+   Typography - نظام الطباعة المتقدم
+   ============================================ */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+    background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    position: relative;
+    margin-bottom: var(--space-xl);
+}
+
+h1::after {
+    content: '🔥';
+    display: inline-block;
+    margin: 0 var(--space-sm);
+    animation: fireFlicker 2s ease-in-out infinite;
+}
+
+@keyframes fireFlicker {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    25% { transform: scale(1.1) rotate(-5deg); opacity: 0.8; }
+    75% { transform: scale(1.1) rotate(5deg); opacity: 0.9; }
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    border-left: 4px solid var(--color-danger);
+    padding-left: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--color-info);
+}
+
+p {
+    margin-bottom: var(--space-sm);
+    color: #a0aec0;
+}
+
+/* ============================================
+   Navigation - تصميم متقدم
+   ============================================ */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    justify-content: center;
+    margin-bottom: var(--space-xl);
+    padding: var(--space-md);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: var(--space-sm);
+    z-index: 100;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #e0e6ed;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+}
+
+.nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    z-index: -1;
+    border-radius: var(--radius-full);
+}
+
+.nav a:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: var(--shadow-glow-info);
+}
+
+.nav a:hover::before {
+    opacity: 1;
+}
+
+/* روابط خاصة بالمخاطر */
+.nav a[href*="sqli"],
+.nav a[href*="xss"],
+.nav a[href*="ping"],
+.nav a[href*="upload"] {
+    background: rgba(255, 42, 109, 0.1);
+    border: 1px solid rgba(255, 42, 109, 0.3);
+}
+
+.nav a[href*="sqli"]:hover,
+.nav a[href*="xss"]:hover,
+.nav a[href*="ping"]:hover,
+.nav a[href*="upload"]:hover {
+    box-shadow: var(--shadow-glow-danger);
+    border-color: var(--color-danger);
+}
+
+/* ============================================
+   Warning Boxes - صناديق التحذير المتقدمة
+   ============================================ */
+.warning {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 42, 109, 0.1) 0%, rgba(255, 204, 0, 0.05) 100%);
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, var(--color-danger), var(--color-warning)) 1;
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    overflow: hidden;
+    animation: warningPulse 3s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 109, 0.4); }
+    50% { box-shadow: 0 0 30px 10px rgba(255, 42, 109, 0.2); }
+}
+
+.warning::before {
+    content: '⚠️';
+    font-size: 2rem;
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    animation: shake 2s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50% { transform: rotate(-10deg); }
+    20%, 40% { transform: rotate(10deg); }
+}
+
+.warning strong {
+    color: var(--color-danger);
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   Cards - بطاقات زجاجية
+   ============================================ */
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent 30%);
+    animation: rotate 10s linear infinite;
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-glow-info);
+    border-color: rgba(0, 217, 255, 0.3);
+}
+
+/* ============================================
+   Forms - نماذج تفاعلية متقدمة
+   ============================================ */
+form {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-md);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    color: var(--color-info);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: var(--space-sm);
+    margin-bottom: var(--space-md);
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-info);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* placeholder styling */
+::placeholder {
+    color: #5a6c7d;
+    font-style: italic;
+}
+
+/* ============================================
+   Buttons - أزرار متقدمة
+   ============================================ */
+input[type="submit"],
+button {
+    background: var(--gradient-primary);
+    color: #fff;
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+input[type="submit"]::before,
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+input[type="submit"]:hover::before,
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow-info);
+}
+
+input[type="submit"]:active,
+button:active {
+    transform: translateY(-1px);
+}
+
+/* زر الخطر */
+.btn-danger {
+    background: var(--gradient-danger);
+}
+
+.btn-danger:hover {
+    box-shadow: var(--shadow-glow-danger);
+}
+
+/* ============================================
+   Tables - جداول احترافية
+   ============================================ */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: var(--space-md) 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+th {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+    color: var(--color-info);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: var(--space-sm);
+    text-align: left;
+    border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+}
+
+td {
+    padding: var(--space-sm);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+tr:hover td {
+    background: rgba(0, 217, 255, 0.05);
+    transition: background var(--transition-fast);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   Products Grid - شبكة المنتجات
+   ============================================ */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.product {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.product::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-smooth);
+}
+
+.product:hover::after {
+    transform: scaleX(1);
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 217, 255, 0.3);
+}
+
+.product h3 {
+    margin-bottom: var(--space-xs);
+}
+
+.product h3 a {
+    color: var(--color-info);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.product h3 a:hover {
+    color: var(--color-success);
+}
+
+.product p {
+    margin: var(--space-xs) 0;
+    font-size: 0.9rem;
+}
+
+.product p:nth-child(2) { /* السعر */
+    color: var(--color-success);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* ============================================
+   Comments - نظام التعليقات
+   ============================================ */
+.comment {
+    background: var(--glass-bg);
+    border-left: 4px solid var(--color-accent);
+    padding: var(--space-sm);
+    margin-bottom: var(--space-sm);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    transition: all var(--transition-fast);
+}
+
+.comment:hover {
+    background: rgba(188, 19, 254, 0.1);
+    transform: translateX(5px);
+}
+
+.comment strong {
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: var(--space-xs);
+}
+
+/* ============================================
+   Code & Preformatted Text
+   ============================================ */
+code {
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--color-success);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    border: 1px solid rgba(0, 255, 159, 0.2);
+}
+
+pre {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #a0aec0;
+    position: relative;
+}
+
+pre::before {
+    content: '>_ ';
+    color: var(--color-success);
+    font-weight: bold;
+}
+
+/* ============================================
+   Links - روابط متقدمة
+   ============================================ */
+a {
+    color: var(--color-info);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width var(--transition-fast);
+}
+
+a:hover {
+    color: #fff;
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   Error Messages
+   ============================================ */
+.error {
+    background: rgba(255, 42, 109, 0.1);
+    border: 1px solid rgba(255, 42, 109, 0.3);
+    color: var(--color-danger);
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ============================================
+   Scanner UI - واجهة الماسح
+   ============================================ */
+#results {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-top: var(--space-md);
+    min-height: 200px;
+    font-family: var(--font-mono);
+    color: var(--color-success);
+}
+
+#results:empty::before {
+    content: 'Waiting for scan initiation...';
+    color: #5a6c7d;
+    font-style: italic;
+}
+
+/* ============================================
+   Responsive Design - التصميم المتجاوب
+   ============================================ */
+@media (max-width: 768px) {
+    :root {
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
+    }
+
+    .container {
+        padding: var(--space-sm);
+    }
+
+    .nav {
+        flex-direction: column;
+        border-radius: var(--radius-md);
+        position: relative;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+
+    th, td {
+        padding: var(--space-xs);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .warning::before {
+        font-size: 1.5rem;
+    }
+
+    input[type="submit"],
+    button {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   Animations - animations إضافية
+   ============================================ */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container > * {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.container > *:nth-child(1) { animation-delay: 0.1s; }
+.container > *:nth-child(2) { animation-delay: 0.2s; }
+.container > *:nth-child(3) { animation-delay: 0.3s; }
+.container > *:nth-child(4) { animation-delay: 0.4s; }
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--color-info);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-info);
+}
+
+/* Selection Styling */
+::selection {
+    background: var(--color-danger);
+    color: #fff;
+}
+

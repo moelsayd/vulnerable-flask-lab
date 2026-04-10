@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vulnerable Flask Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🔥 Vulnerable Flask Lab 🔥</h1>
+    <div class="warning">
+        <strong>تحذير أمني!</strong> هذا الموقع يحتوي على ثغرات متعمدة. لا تستخدمه خارج بيئة اختبار معزولة.
+    </div>
+    <div class="nav">
+        <a href="/">الرئيسية</a>
+        <a href="/shop">🛒 Store</a>
+        <a href="/admin">👑 Admin</a>
+        <a href="/scanner">🔍 Scanner</a>
+        <a href="/exploits">🏆 Exploits</a>
+        {% if session.user %}
+            <a href="/dashboard">لوحة التحكم</a>
+            <a href="/logout">تسجيل الخروج</a>
+        {% else %}
+            <a href="/login">تسجيل الدخول</a>
+        {% endif %}
+        <a href="/sqli">SQL Injection</a>
+        <a href="/xss">XSS</a>
+        <a href="/ping">Command Injection</a>
+        <a href="/view">Path Traversal</a>
+        <a href="/upload">File Upload</a>
+        <a href="/change_email">CSRF</a>
+        <a href="/ssrf">SSRF</a>
+        <a href="/debug">Debug Info</a>
+    </div>
+    <p>مرحباً بك في منصة تدريب اختبار الاختراق. استخدم الروابط أعلاه لاستكشاف الثغرات.</p>
+    {% if session.user %}
+        <p>مسجل كـ: <strong>{{ session.user }}</strong></p>
+    {% endif %}
+</div>
+</body>
+</html>

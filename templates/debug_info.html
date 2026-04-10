@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Information</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Information Disclosure</h1>
+    <div class="warning">هذه الصفحة تعرض معلومات حساسة عن التطبيق.</div>
+    <h2>Flask Config</h2>
+    <pre>{{ config }}</pre>
+    <h2>Environment Variables</h2>
+    <pre>{{ env }}</pre>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

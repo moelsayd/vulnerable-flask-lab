@@ -1,0 +1,18 @@
+🧭 الخطة الصح لك الآن
+🥇 المرحلة 1 (من الآن – 2 أسابيع)
+ابدأ اختبارات على مشروعك نفسه:
+SQLi manual + automated
+XSS chaining (stored → session theft simulation)
+SSRF internal endpoints
+File upload bypass attempts
+Path traversal + log injection
+👉 الهدف: تفكير attacker مش developer
+🥈 المرحلة 2 (بعدها مباشرة)
+ابدأ targets جاهزة:
+DVWA
+Juice Shop
+PortSwigger labs (مهم جدًا)
+🥉 المرحلة 3
+ابدأ:
+bug bounty (حتى لو low scope)
+أو CTFs

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XSS Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Cross-Site Scripting (XSS) Lab</h1>
+    <ul>
+        <li><a href="/xss/reflected?q=<script>alert('XSS')</script>">Reflected XSS</a></li>
+        <li><a href="/xss/stored">Stored XSS (التعليقات)</a></li>
+        <li><a href="/xss/dom">DOM XSS</a></li>
+    </ul>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

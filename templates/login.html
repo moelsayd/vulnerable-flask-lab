@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>تسجيل الدخول - Vulnerable Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>تسجيل الدخول</h1>
+    <div class="warning">ملاحظة: هذه الصفحة قابلة لـ SQL Injection وليس بها rate limiting.</div>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="/login">
+        <label>اسم المستخدم:</label>
+        <input type="text" name="username">
+        <label>كلمة المرور:</label>
+        <input type="password" name="password">
+        <input type="submit" value="دخول">
+    </form>
+    <p>مثال: admin' OR '1'='1' --</p>
+</div>
+</body>
+</html>

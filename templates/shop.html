@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shop - Vulnerable E-commerce</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🛒 Vulnerable E-commerce Store</h1>
+    <div class="warning">هذا المتجر يحتوي على ثغرات (SQLi, IDOR, etc.)</div>
+    <form action="/shop" method="get">
+        <label>Category: </label>
+        <input type="text" name="category" placeholder="all / electronics / books">
+        <input type="submit" value="Search">
+    </form>
+    <div class="products">
+        <h2>Products</h2>
+        {% for product in products %}
+        <div class="product">
+            <h3><a href="/product/{{ product[0] }}">{{ product[1] }}</a></h3>
+            <p>Price: ${{ product[2] }}</p>
+            <p>Category: {{ product[3] }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <p><a href="/">Back</a></p>
+</div>
+</body>
+</html>

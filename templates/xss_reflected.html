@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reflected XSS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Reflected XSS</h1>
+    <div class="warning">المعامل q منعكس مباشرة: {{ q|safe }}</div>
+    <form action="/xss/reflected">
+        <input type="text" name="q" placeholder="أدخل نصاً">
+        <input type="submit" value="بحث">
+    </form>
+    <p><a href="/xss">العودة</a></p>
+</div>
+</body>
+</html>

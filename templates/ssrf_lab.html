@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSRF Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>SSRF - Server Side Request Forgery</h1>
+    <div class="warning">اجعل الخادم يطلب أي URL. مثال: http://169.254.169.254/latest/meta-data/</div>
+    <form action="/ssrf" method="get">
+        <label>URL:</label>
+        <input type="text" name="url" size="50">
+        <input type="submit" value="Fetch">
+    </form>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

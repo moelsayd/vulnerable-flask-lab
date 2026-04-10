@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stored XSS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Stored XSS - التعليقات</h1>
+    <div class="warning">أضف تعليقاً يحتوي على كود JavaScript وسيتم تخزينه.</div>
+    <form method="post" action="/xss/stored">
+        <textarea name="comment" rows="4" cols="50"></textarea><br>
+        <input type="submit" value="إضافة تعليق">
+    </form>
+    <h2>التعليقات السابقة</h2>
+    {% for comment in comments %}
+    <div class="comment">
+        <strong>{{ comment[0] }}</strong>: {{ comment[1]|safe }}
+    </div>
+    {% endfor %}
+    <p><a href="/xss">العودة</a></p>
+</div>
+</body>
+</html>

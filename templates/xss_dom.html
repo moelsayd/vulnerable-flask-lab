@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM XSS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>DOM XSS</h1>
+    <div class="warning">أدخل نصاً وسيتم إدراجه في DOM باستخدام innerHTML.</div>
+    <input type="text" id="input" placeholder="أدخل هنا">
+    <button onclick="document.getElementById('output').innerHTML = document.getElementById('input').value">عرض</button>
+    <div id="output"></div>
+    <p>مثال: <code>&lt;img src=x onerror=alert(1)&gt;</code></p>
+    <p><a href="/xss">العودة</a></p>
+</div>
+</body>
+</html>

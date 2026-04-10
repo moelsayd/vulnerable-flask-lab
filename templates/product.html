@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>{{ product[1] }}</h1>
+    <p>Price: ${{ product[2] }}</p>
+    <p>Category: {{ product[3] }}</p>
+    <p>Description: {{ product[4] }}</p>
+    <p><a href="/shop">Back to Shop</a></p>
+</div>
+</body>
+</html>

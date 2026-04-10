@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Path Traversal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Path Traversal</h1>
+    <div class="warning">اقرأ أي ملف على النظام باستخدام ../etc/passwd</div>
+    <form action="/view" method="get">
+        <label>اسم الملف:</label>
+        <input type="text" name="file" value="../../../etc/passwd">
+        <input type="submit" value="عرض">
+    </form>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

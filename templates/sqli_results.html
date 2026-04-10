@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>نتائج البحث</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>نتائج البحث</h1>
+    <p>الاستعلام المنفذ: <code>{{ query }}</code></p>
+    <table border="1">
+        <tr>
+            <th>ID</th><th>Username</th><th>Email</th>
+        </tr>
+        {% for row in results %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="/sqli">عودة</a></p>
+</div>
+</body>
+</html>

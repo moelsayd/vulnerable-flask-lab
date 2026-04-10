@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>تغيير البريد الإلكتروني (CSRF)</h1>
+    <div class="warning">هذه الصفحة لا تحتوي على CSRF token، ويمكن استغلالها عبر هجوم CSRF.</div>
+    <form method="post" action="/change_email">
+        <label>البريد الجديد:</label>
+        <input type="email" name="email">
+        <input type="submit" value="تحديث">
+    </form>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>

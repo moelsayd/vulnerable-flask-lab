@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQL Injection Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>SQL Injection Lab</h1>
+    <div class="warning">ابحث عن مستخدمين باستخدام حقن SQL. مثال: ' OR '1'='1' --</div>
+    <form action="/search_user" method="get">
+        <label>اسم المستخدم:</label>
+        <input type="text" name="name">
+        <input type="submit" value="بحث">
+    </form>
+    <p><a href="/">العودة</a></p>
+</div>
+</body>
+</html>

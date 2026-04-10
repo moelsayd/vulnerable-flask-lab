@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vulnerability Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        function scan() {
+            fetch('/api/scan', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({target: '/shop'})
+            })
+            .then(response => response.json())
+            .then(data => {
+                let resultDiv = document.getElementById('results');
+                resultDiv.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            });
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <h1>🔍 Vulnerability Scanner UI</h1>
+    <button onclick="scan()">Start Scan</button>
+    <div id="results"></div>
+    <h2>Available Scanners:</h2>
+    <ul>
+        <li><a href="/scripts/auto_sqli_scanner.py">SQLi Scanner Script</a></li>
+        <li><a href="/scripts/auto_xss_finder.py">XSS Finder Script</a></li>
+    </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Unrestricted File Upload</h1>
+    <div class="warning">يمكنك رفع أي ملف، بما في ذلك PHP (إذا كان الخادم يدعمه) أو webshells.</div>
+    <form method="post" enctype="multipart/form-data" action="/upload">
+        <input type="file" name="file">
+        <input type="submit" value="رفع">
+    </form>
+    <p><a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>
